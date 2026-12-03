@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мережа медіацентру · Лабораторна 12</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▦</span> Мережа медіацентру</a>
+    <span class="mode" id="access-mode">Гість</span>
+  </div></header>
+  <main class="wrap">
+    <header class="intro">
+      <p class="eyebrow">Лабораторна робота №12</p>
+      <h1>Мережева інфраструктура<br>телевізійного медіацентру</h1>
+      <p>Каталог обладнання студій, ефірної апаратної та серверних сегментів.</p>
+    </header>
+    <div class="layout">
+    <section class="panel catalog" aria-labelledby="catalog-heading">
+      <div class="panel-head"><h2 id="catalog-heading">Вузли мережі</h2><span class="mode">Supabase</span></div>
+      <div class="filters">
+        <label>Пошук за назвою<input id="search" type="search" placeholder="Наприклад, комутатор"></label>
+        <label>Тип обладнання<select id="type-filter"><option value="">Усі типи</option></select></label>
+        <label>Сортування<select id="sort"><option value="id">За номером</option><option value="name">За назвою</option><option value="segment">За сегментом</option></select></label>
+      </div>
+      <div class="list-feedback"><p id="status" role="status">Завантаження…</p><button id="retry" type="button" class="secondary" hidden>Повторити</button></div>
+      <ul id="nodes" class="nodes" aria-label="Вузли мережі"></ul>
+    </section>
+
+    <aside class="sidebar" aria-label="Керування доступом і вузлами">
+    <section class="panel form-panel" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Обліковий запис</h2>
+      <p id="auth-status" role="status" aria-live="polite">Перевірка сеансу…</p>
+
+      <div id="auth-forms" class="auth-grid" hidden>
+        <form id="login-form" class="auth-card">
+          <label>Електронна адреса<input id="login-email" type="email" autocomplete="username" required></label>
+          <label>Пароль<input id="login-password" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Увійти</button>
+        </form>
+        <details class="register">
+          <summary>Створити обліковий запис</summary>
+          <form id="register-form" class="auth-card">
+            <label>Електронна адреса<input id="register-email" type="email" autocomplete="email" required></label>
+            <label>Пароль<input id="register-password" type="password" minlength="6" autocomplete="new-password" required></label>
+            <button class="secondary" type="submit">Зареєструватися</button>
+          </form>
+        </details>
+      </div>
+
+      <div id="user-panel" class="user-panel" hidden>
+        <p id="user-info"></p>
+        <button id="logout-button" type="button" class="secondary">Вийти</button>
+      </div>
+    </section>
+
+    <section class="panel form-panel" id="admin-panel" aria-labelledby="admin-heading" hidden>
+      <h2 id="admin-heading">Керування вузлами</h2>
+
+      <form id="node-form">
+        <input id="node-id" type="hidden">
+
+        <label>Назва вузла<input id="name" name="name" required maxlength="150" placeholder="Комутатор студії Б"></label>
+
+        <label>Тип обладнання<input id="node-type" name="node_type" required maxlength="150" placeholder="Комутатор"></label>
+
+        <label>Сегмент медіацентру<input id="segment" name="segment" required maxlength="150" placeholder="Студія Б"></label>
+
+        <div class="form-actions">
+          <button id="save-button" type="submit" class="primary">Додати вузол</button>
+          <button id="cancel-button" type="button" class="secondary" hidden>Скасувати редагування</button>
+        </div>
+      </form>
+      <p id="form-status" class="feedback" role="status"></p>
+    </section>
+    </aside>
+    </div>
+  </main>
+</body>
+</html>
